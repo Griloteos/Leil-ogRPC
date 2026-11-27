@@ -11,8 +11,10 @@ client/.venv/
 # Generated client stubs
 client/gen/
 
-# IDE
+# IDE e Logs
 .idea/
 *.iml
 .vscode/
 .remember/tmp/
+*.log
+java/compile.log

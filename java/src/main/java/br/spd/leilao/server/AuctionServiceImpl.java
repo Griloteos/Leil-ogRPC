@@ -169,10 +169,10 @@ public class AuctionServiceImpl extends AuctionServiceGrpc.AuctionServiceImplBas
     }
 
     @Override
-    public void getAuctionState(StateRequest request, StreamObserver<AuctionState> responseObserver) {
+    public void getAuctionState(StateRequest request, StreamObserver<br.spd.leilao.auction.AuctionState> responseObserver) {
         String targetAuctionId = request.getAuctionId();
         if (targetAuctionId == null || targetAuctionId.trim().isEmpty() || targetAuctionId.equals(localAuction.getAuctionId())) {
-            AuctionState state = localAuction.getSnapshot(serverId);
+            br.spd.leilao.auction.AuctionState state = localAuction.getSnapshot(serverId);
             responseObserver.onNext(state);
             responseObserver.onCompleted();
             return;
@@ -180,7 +180,7 @@ public class AuctionServiceImpl extends AuctionServiceGrpc.AuctionServiceImplBas
 
         if ("leilao-global".equals(targetAuctionId)) {
             if (globalAuction != null) {
-                AuctionState state = globalAuction.getSnapshot(serverId);
+                br.spd.leilao.auction.AuctionState state = globalAuction.getSnapshot(serverId);
                 responseObserver.onNext(state);
                 responseObserver.onCompleted();
                 return;
@@ -188,7 +188,7 @@ public class AuctionServiceImpl extends AuctionServiceGrpc.AuctionServiceImplBas
                 try {
                     AuctionServiceGrpc.AuctionServiceBlockingStub ownerStub = getPeerStub(globalOwnerId);
                     if (ownerStub != null) {
-                        AuctionState state = ownerStub.withDeadlineAfter(3, TimeUnit.SECONDS).getAuctionState(request);
+                        br.spd.leilao.auction.AuctionState state = ownerStub.withDeadlineAfter(3, TimeUnit.SECONDS).getAuctionState(request);
                         responseObserver.onNext(state);
                         responseObserver.onCompleted();
                         return;
