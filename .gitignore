@@ -1,0 +1,18 @@
+# Maven
+java/target/
+java/.flattened-pom.xml
+
+# Python
+client/venv/
+client/.venv/
+**/__pycache__/
+*.pyc
+
+# Generated client stubs
+client/gen/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.remember/tmp/

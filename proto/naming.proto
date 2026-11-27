@@ -1,0 +1,38 @@
+syntax = "proto3";
+package naming;
+option java_multiple_files = true;
+option java_package = "br.spd.leilao.naming";
+
+service NameService {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Unregister(UnregisterRequest) returns (UnregisterResponse);
+  rpc ListServers(ListServersRequest) returns (ListServersResponse);
+}
+
+message ServerInfo {
+  string id = 1;
+  string host = 2;
+  int32 port = 3;
+}
+
+message RegisterRequest {
+  ServerInfo server = 1;
+}
+
+message RegisterResponse {
+  bool ok = 1;
+}
+
+message UnregisterRequest {
+  string id = 1;
+}
+
+message UnregisterResponse {
+  bool ok = 1;
+}
+
+message ListServersRequest {}
+
+message ListServersResponse {
+  repeated ServerInfo servers = 1;
+}

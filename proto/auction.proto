@@ -1,0 +1,58 @@
+syntax = "proto3";
+package auction;
+option java_multiple_files = true;
+option java_package = "br.spd.leilao.auction";
+
+service AuctionService {
+  rpc PlaceBid(BidRequest) returns (BidResponse);
+  rpc GetAuctionState(StateRequest) returns (AuctionState);
+  rpc GetHistory(HistoryRequest) returns (HistoryResponse);
+}
+
+message BidRequest {
+  string auction_id = 1;   // vazio = leilão local da instância
+  string bidder = 2;
+  double amount = 3;
+  bool forwarded = 4;      // usado só no bônus (evita laço de encaminhamento)
+}
+
+message BidResponse {
+  bool accepted = 1;
+  string message = 2;
+  string server_id = 3;
+  string auction_id = 4;
+  int64 bid_seq = 5;
+  double highest_bid = 6;
+  string winner = 7;
+}
+
+message StateRequest {
+  string auction_id = 1;
+}
+
+message AuctionState {
+  string auction_id = 1;
+  string item = 2;
+  string status = 3;       // OPEN | CLOSED
+  double highest_bid = 4;
+  string winner = 5;
+  int64 total_bids = 6;
+  string server_id = 7;
+}
+
+message HistoryRequest {
+  string auction_id = 1;
+}
+
+message BidRecord {
+  int64 seq = 1;
+  string bidder = 2;
+  double amount = 3;
+  int64 timestamp_ms = 4;
+}
+
+message HistoryResponse {
+  repeated BidRecord bids = 1;
+  string server_id = 2;
+  string auction_id = 3;
+}
